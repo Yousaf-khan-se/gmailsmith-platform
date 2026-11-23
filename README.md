@@ -1,7 +1,8 @@
 # gmailsmith-platform
 
-Platform repository for **GmailSmith** — the distribution/marketing site and
-its supporting glue. Separate from the desktop app repo (`gmail-merge/`) per
+Platform repository for **GmailSmith**, a product owned and operated under the
+ProblemSolvers Studio name — the distribution/marketing site and its supporting
+glue. Separate from the desktop app repo (`gmail-merge/`) per
 the decision record in `docs/11` §11.3.
 
 | Folder | Contents | Spec |

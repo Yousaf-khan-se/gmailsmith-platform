@@ -1,6 +1,6 @@
 # GmailSmith — Refund & Cancellation Policy
 
-**Last updated: November 3, 2026**
+**Last updated: November 23, 2026**
 
 This policy explains refunds and cancellations for paid GmailSmith plans. It
 applies to consumers and business buyers. It does not limit any mandatory
@@ -8,8 +8,11 @@ rights you have under the law that applies to you.
 
 ## Who sells GmailSmith
 
-GmailSmith is developed and operated by an individual developer based in
-Lahore, Punjab, Pakistan. GmailSmith is the seller name used for Paddle.
+GmailSmith is owned, developed, and operated under the ProblemSolvers Studio
+name. ProblemSolvers Studio is currently an unregistered business name
+operated by its founder in Lahore, Punjab, Pakistan. Until the Studio is
+registered, the individual operating it is the legal party responsible for
+this policy. ProblemSolvers Studio is the product's operating name.
 
 Paid orders are processed by Paddle.com, our online reseller and Merchant of
 Record. Our order process is conducted by our online reseller Paddle.com.
@@ -179,8 +182,10 @@ that already arose under an earlier version.
 
 ## Contact
 
-GmailSmith is operated by an individual developer based in Lahore, Punjab,
-Pakistan.
+GmailSmith is owned and operated under the ProblemSolvers Studio name. The
+Studio is currently an unregistered business name operated by its founder in
+Lahore, Punjab, Pakistan; the individual operating it remains the legal party
+responsible for this policy until registration.
 
 **Email:** support@gmailsmith.app
 

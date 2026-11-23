@@ -1,18 +1,20 @@
 # GmailSmith — Terms of Service
 
-**Last updated: November 3, 2026**
+**Last updated: November 23, 2026**
 
-GmailSmith is developed and operated by an individual developer based in
-Lahore, Punjab, Pakistan. GmailSmith is the seller name used for Paddle and
-on this website. These Terms are a contract between you and GmailSmith for
-your use of the GmailSmith desktop application and website. By installing or
-using the Software, you agree to these Terms. If you do not agree, do not use
-it.
+GmailSmith is owned, developed, and operated under the ProblemSolvers Studio
+name. ProblemSolvers Studio is currently an unregistered business name
+operated by its founder in Lahore, Punjab, Pakistan. Until the Studio is
+registered, the individual operating it is the legal party responsible for
+these Terms. These Terms govern your use of the GmailSmith desktop application
+and website. By installing or using the Software, you agree to these Terms. If
+you do not agree, do not use it.
 
 ## 1. Licence
 
 You receive a licence to use the Software, not ownership of the Software.
-GmailSmith retains ownership of the Software, its brand, and its documentation.
+ProblemSolvers Studio retains ownership of the Software, its brand, and its
+documentation.
 The end user licence agreement shipped with the installer (LICENSE) also
 governs the licence grant and restrictions. These Terms describe the service
 and commercial relationship.
@@ -162,8 +164,10 @@ in another court or forum where applicable law gives you that right.
 
 ## 13. Contact
 
-GmailSmith is operated by an individual developer based in Lahore, Punjab,
-Pakistan; it is not a registered company.
+GmailSmith is owned and operated under the ProblemSolvers Studio name. The
+Studio is currently an unregistered business name operated by its founder in
+Lahore, Punjab, Pakistan; the individual operating it remains the legal party
+responsible for these Terms until registration.
 
 **Email:** support@gmailsmith.app
 

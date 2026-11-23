@@ -16,9 +16,9 @@ export function organizationSchema(): JsonLd {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${site.url}/#organization`,
-    name: site.name,
-    url: `${site.url}/`,
-    logo: absoluteUrl('/mark.png'),
+    name: site.publisherName,
+    url: site.publisherUrl,
+    logo: absoluteUrl('/studio-icon.png'),
     email: site.supportEmail,
     contactPoint: [
       {

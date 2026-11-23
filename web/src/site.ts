@@ -5,6 +5,8 @@
 // CTAs follow the availability setting below.
 export const site = {
   name: 'GmailSmith',
+  publisherName: 'ProblemSolvers Studio',
+  publisherUrl: 'https://www.problemsolversstudio.com',
   url: 'https://gmailsmith.app',
   tagline: 'Desktop mail merge for Gmail',
   // Keep the default description at or below 155 characters so Google does

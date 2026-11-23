@@ -1,6 +1,6 @@
 # GmailSmith — Privacy Policy
 
-**Last updated: November 3, 2026**
+**Last updated: November 23, 2026**
 
 ## The short version
 
@@ -212,9 +212,11 @@ transfer safeguards. GmailSmith does not control their independent processing.
 
 ## Controller and legal bases
 
-GmailSmith is the controller for the personal data it processes for the app and
-website. Paddle acts as an independent controller for payment data processed
-through its checkout.
+ProblemSolvers Studio is the operating name for the individual responsible for
+the personal data processed through the app and website. The Studio is
+currently an unregistered business name operated by its founder in Lahore,
+Punjab, Pakistan. Paddle acts as an independent controller for payment data
+processed through its checkout.
 
 We process personal data:
 
@@ -314,8 +316,10 @@ this URL with a new date.
 
 ## Contact
 
-GmailSmith is developed and operated by an individual developer based in
-Lahore, Punjab, Pakistan; it is not a registered company.
+GmailSmith is owned, developed, and operated under the ProblemSolvers Studio
+name. ProblemSolvers Studio is currently an unregistered business name
+operated by its founder in Lahore, Punjab, Pakistan. Until the Studio is
+registered, the individual operating it is responsible for this policy.
 
 **Email:** support@gmailsmith.app
 
