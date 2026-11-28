@@ -24,7 +24,7 @@ export const site = {
   mcpUrl: '/mcp',
   availability: 'download' as 'waitlist' | 'download',
   waitlistConsentVersion: 'v1',
-  version: '1.1.0',
+  version: '1.1.1',
   releases: {
     manifest: '/releases/latest.json',
     base: '/releases/',
