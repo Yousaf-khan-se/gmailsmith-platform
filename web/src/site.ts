@@ -21,9 +21,10 @@ export const site = {
   purchaseUrl: '',
   refundPolicyUrl: '/refund-policy',
   contactUrl: '/contact',
+  mcpUrl: '/mcp',
   availability: 'download' as 'waitlist' | 'download',
   waitlistConsentVersion: 'v1',
-  version: '1.0.2',
+  version: '1.1.0',
   releases: {
     manifest: '/releases/latest.json',
     base: '/releases/',

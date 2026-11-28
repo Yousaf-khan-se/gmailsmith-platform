@@ -116,6 +116,12 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
         <p>Follow sending progress, see which messages need attention, and
           review or export your sending history.</p>
       </div>
+      <div>
+        <h3>Drive it from your AI assistant</h3>
+        <p>A local MCP server lets Claude Desktop, Claude Code, Codex or Cursor
+          prepare the campaign from your spreadsheet. You still approve every
+          send. <a href={site.mcpUrl}>See how it works →</a></p>
+      </div>
     </div>
   </section>
 
@@ -204,6 +210,14 @@ const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY ?? '';
           <p>Download and install GmailSmith, sign in, and connect the Gmail
             account you want to send from. Choose a spreadsheet, write your
             message, preview it, and send.</p>
+        </details>
+        <details>
+          <summary>Can my AI assistant send the emails?</summary>
+          <p>Yes, with an MCP client that runs on your computer. GmailSmith
+            ships a local MCP server, so Claude Desktop, Claude Code, Codex or
+            Cursor can prepare a campaign from your spreadsheet. You approve
+            every send in the app, and recipient data stays hidden unless you
+            allow it. <a href={site.mcpUrl}>See the MCP setup →</a></p>
         </details>
         <details>
           <summary>Why does Windows show a warning?</summary>

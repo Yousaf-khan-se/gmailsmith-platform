@@ -1,0 +1,435 @@
+---
+// /mcp — the local MCP server. Copy here must stay inside what the shipped
+// build actually does (docs/12): local clients only, approval-gated sends,
+// recipient data default-off, and delivery still paced by Gmail.
+import Base from '../layouts/Base.astro';
+import { site } from '../site';
+import { absoluteUrl, type JsonLd } from '../lib/seo';
+
+const exe = String.raw`C:\Users\<you>\AppData\Local\Programs\GmailSmith\GmailSmith.exe`;
+
+const clients = [
+  {
+    id: 'claude-desktop',
+    name: 'Claude Desktop',
+    where: 'claude_desktop_config.json',
+    language: 'json',
+    snippet: `{
+  "mcpServers": {
+    "gmailsmith": {
+      "command": "${exe.replace(/\\/g, '\\\\')}",
+      "args": ["--mcp"]
+    }
+  }
+}`,
+  },
+  {
+    id: 'claude-code',
+    name: 'Claude Code',
+    where: 'Run in a terminal',
+    language: 'shell',
+    snippet: `claude mcp add gmailsmith -- "${exe}" --mcp`,
+  },
+  {
+    id: 'cursor',
+    name: 'Cursor',
+    where: '.cursor/mcp.json',
+    language: 'json',
+    snippet: `{
+  "mcpServers": {
+    "gmailsmith": {
+      "command": "${exe.replace(/\\/g, '\\\\')}",
+      "args": ["--mcp"]
+    }
+  }
+}`,
+  },
+  {
+    id: 'codex',
+    name: 'Codex',
+    where: 'config.toml',
+    language: 'toml',
+    snippet: `[mcp_servers.gmailsmith]
+command = "${exe.replace(/\\/g, '\\\\')}"
+args = ["--mcp"]`,
+  },
+];
+
+const faqs = [
+  {
+    q: 'Does it work with ChatGPT?',
+    a: 'Not today. ChatGPT on the web runs in the cloud and cannot reach an app on your computer. GmailSmith works with MCP clients that run locally: Claude Desktop, Claude Code, Codex, Cursor and Gemini CLI.',
+  },
+  {
+    q: 'Does my recipient list go to the AI?',
+    a: 'Only if you turn on “Allow agents to read recipient data”. It is off by default. With it off, your assistant sees filenames, column headers and counts — never addresses.',
+  },
+  {
+    q: 'Can the AI send without me?',
+    a: 'No. The assistant can prepare and plan, but the app asks you to approve the real recipient count before anything leaves. Each approval is single-use and expires in ten minutes.',
+  },
+  {
+    q: 'Which spreadsheet files can I use?',
+    a: 'CSV and Excel .xlsx. For Google Sheets, use File → Download → Microsoft Excel (.xlsx), then point the assistant at that file.',
+  },
+  {
+    q: 'How fast is it?',
+    a: 'Planning takes seconds. Delivery follows Gmail’s own limits, so a 1,000-message campaign takes roughly 35–55 minutes to send. The saving is in writing, not in sending.',
+  },
+  {
+    q: 'Is my Gmail password shared with the assistant?',
+    a: 'Never. You connect Gmail with OAuth or an App Password, stored locally with Windows DPAPI. The assistant never sees those credentials.',
+  },
+  {
+    q: 'Does it need an internet connection?',
+    a: 'The app needs one to send email. The MCP server talks to the app over the loopback interface on your own machine, so there is no relay and no public endpoint.',
+  },
+  {
+    q: 'Can I use several assistants?',
+    a: 'Yes. They all read the same local token file, so each client can be configured independently.',
+  },
+  {
+    q: 'What if the AI gets something wrong?',
+    a: 'Nothing is sent on a plan. You see the counts, the skip reasons and sample recipients before you approve, and the same plan is invalidated if the data or quota changes.',
+  },
+  {
+    q: 'Is there an API?',
+    a: 'Yes — a local HTTP surface under /agent/*. It is documented in the technical reference that ships with the project.',
+  },
+];
+
+const mcpSoftwareSchema: JsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  '@id': `${site.url}/mcp#software`,
+  name: `${site.name} MCP server`,
+  url: absoluteUrl('/mcp'),
+  description:
+    'A local Model Context Protocol server that lets an AI assistant drive ' +
+    'GmailSmith mail merge from a spreadsheet, with a human approving every send.',
+  applicationCategory: 'DeveloperApplication',
+  applicationSubCategory: 'Model Context Protocol server',
+  operatingSystem: 'Windows 10, Windows 11',
+  softwareVersion: site.version,
+  isAccessibleForFree: true,
+  downloadUrl: absoluteUrl('/#download'),
+  publisher: { '@id': `${site.url}/#organization` },
+  inLanguage: 'en',
+};
+
+const faqSchema: JsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+
+<Base
+  title="MCP server for Gmail mail merge"
+  description="Connect Claude Desktop, Claude Code, Codex or Cursor to GmailSmith. One prompt, one spreadsheet, thousands of personalised emails — with your approval on every send."
+  path="/mcp"
+  breadcrumbs={[{ name: 'AI agents (MCP)', path: '/mcp' }]}
+  schema={[mcpSoftwareSchema, faqSchema]}
+>
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Local MCP server · Windows</p>
+      <h1>Your spreadsheet in.<br />A thousand personal emails out.<br /><em>One prompt.</em></h1>
+      <p class="lede">
+        GmailSmith ships a local Model Context Protocol server. Your assistant
+        composes <strong>one</strong> template; GmailSmith personalises it for
+        every row and sends from your own Gmail. No per-message drafting, no
+        copy-paste, no relay.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary btn-lg" href="/#download">Download for Windows</a>
+        <a class="btn btn-secondary btn-lg" href="#setup">See the 60-second setup</a>
+      </div>
+      <p class="fineprint">
+        Works with MCP clients on your computer. ChatGPT on the web cannot reach
+        a local app, so it is not supported.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <h2 class="section-title">The assistant writes once, not a thousand times</h2>
+      <p class="section-sub">
+        This is the whole point of the integration. Drafting each message with a
+        chat model is expensive and slow; personalising a template is neither.
+      </p>
+      <div class="compare">
+        <div class="compare-card">
+          <h3>Drafting each email</h3>
+          <p class="big">~400k tokens</p>
+          <p>About a thousand tool calls, one per recipient — and a thousand
+            chances to drift in tone or wording.</p>
+        </div>
+        <div class="compare-card accent">
+          <h3>GmailSmith</h3>
+          <p class="big">~4k tokens</p>
+          <p>Four calls: pick the file, read the placeholders, plan, approve.
+            Every message uses the same template.</p>
+        </div>
+      </div>
+      <p class="pacing">
+        Delivery is paced by Gmail, not by us: roughly 35–55 minutes for 1,000
+        messages. The saving is in authoring, not in sending.
+      </p>
+    </div>
+  </section>
+
+  <section class="container steps">
+    <h2 class="section-title">How it works</h2>
+    <ol>
+      <li>
+        <strong>Point it at your spreadsheet.</strong>
+        The assistant imports a CSV or .xlsx file you already have. GmailSmith
+        never generates recipient data.
+      </li>
+      <li>
+        <strong>Describe the email.</strong>
+        One subject, one body, with placeholders like
+        <code>&#123;&#123;name&#125;&#125;</code> taken
+        from your columns.
+      </li>
+      <li>
+        <strong>Review the plan.</strong>
+        You see how many will send now, how many are skipped and why, and sample
+        recipients. Nothing has been sent.
+      </li>
+      <li>
+        <strong>Approve the send.</strong>
+        The app asks you. Each approval covers one send and expires in ten
+        minutes.
+      </li>
+    </ol>
+  </section>
+
+  <section id="setup" class="container setup">
+    <h2 class="section-title">Connect your client</h2>
+    <p class="section-sub">
+      First enable <strong>Settings → AI agents → Allow agents to control
+      GmailSmith</strong>. The app shows your exact path and copies these
+      snippets for you. No API key is pasted anywhere.
+    </p>
+    <div class="client-grid">
+      {clients.map((client) => (
+        <div class="client-card" id={client.id}>
+          <div class="client-head">
+            <h3>{client.name}</h3>
+            <span>{client.where}</span>
+          </div>
+          <pre><code>{client.snippet}</code></pre>
+          <button
+            class="btn btn-secondary copy-btn"
+            type="button"
+            data-copy-target={client.id}
+          >Copy</button>
+        </div>
+      ))}
+    </div>
+    <p class="fineprint">
+      The server reads a token file that GmailSmith writes locally, protected by
+      Windows DPAPI. Rotating the token in Settings disconnects every client
+      until it is reconfigured.
+    </p>
+  </section>
+
+  <section class="band">
+    <div class="container">
+      <h2 class="section-title">Built so the assistant cannot run away with it</h2>
+      <div class="safety-grid">
+        <div>
+          <h3>You approve every send</h3>
+          <p>The plan is a dry run. The app shows counts, skip reasons, sample
+            recipients and attachments before anything is sent.</p>
+        </div>
+        <div>
+          <h3>Two switches, both off</h3>
+          <p>Control and recipient-data reading are separate. Leave data reading
+            off and the assistant works from headers and counts only.</p>
+        </div>
+        <div>
+          <h3>Local only</h3>
+          <p>No relay, no tunnel, no public endpoint. The MCP server talks to the
+            app over loopback on your machine.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container privacy">
+    <h2 class="section-title">What leaves your computer</h2>
+    <p>
+      GmailSmith sends nothing to an AI provider. The assistant runs on your
+      computer and reaches the app over loopback. But anything the assistant
+      reads becomes part of that assistant’s context, and most assistants are
+      cloud services — which is exactly why reading recipient data is a separate
+      switch you have to turn on.
+    </p>
+    <p>
+      GmailSmith never generates or edits your recipient data: the agent
+      interface accepts a path to a file you already have. Sending still goes
+      through your Gmail account, under Google’s terms.
+    </p>
+  </section>
+
+  <section class="band faq-band">
+    <div class="container">
+      <h2 class="section-title">Questions, answered</h2>
+      <div class="faq">
+        {faqs.map((item) => (
+          <details>
+            <summary>{item.q}</summary>
+            <p>{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="container endcap">
+    <h2>Ready to try it?</h2>
+    <p>Install GmailSmith, enable AI agents, and ask your assistant for what you
+      actually want: “send this month’s invoices to the rows in invoices.xlsx”.</p>
+    <a class="btn btn-primary btn-lg" href="/#download">Download for Windows</a>
+  </section>
+
+  <style>
+    .hero { padding: 80px 0 56px; text-align: center; }
+    .eyebrow {
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em;
+      font-size: 12.5px; font-weight: 700; margin: 0 0 14px;
+    }
+    h1 {
+      font-size: clamp(30px, 5.2vw, 50px); line-height: 1.14; margin: 0 0 18px;
+      letter-spacing: -0.02em;
+    }
+    h1 em { color: var(--accent); font-style: normal; }
+    .lede {
+      color: var(--text-muted); font-size: 17px; margin: 0 auto 30px;
+      max-width: 660px;
+    }
+    .cta-row {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .btn-lg { padding: 15px 30px; font-size: 16px; }
+    .fineprint {
+      color: var(--text-dim); font-size: 13px; max-width: 620px;
+      margin: 18px auto 0;
+    }
+    .band { background: var(--surface); border-block: 1px solid var(--border); }
+    .band .container { padding-block: 56px; }
+    .section-title {
+      text-align: center; font-size: clamp(24px, 3.4vw, 32px); margin: 0 0 10px;
+    }
+    .section-sub {
+      text-align: center; color: var(--text-muted); max-width: 620px;
+      margin: 0 auto 34px;
+    }
+    .compare {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px; max-width: 760px; margin: 0 auto;
+    }
+    .compare-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .compare-card.accent { border-color: var(--accent); }
+    .compare-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .compare-card p { color: var(--text-muted); font-size: 14px; margin: 0; }
+    .compare-card .big {
+      font-size: 32px; font-weight: 800; color: var(--text); margin: 4px 0 10px;
+    }
+    .compare-card.accent .big { color: var(--accent); }
+    .pacing {
+      text-align: center; color: var(--text-dim); font-size: 13px;
+      max-width: 640px; margin: 24px auto 0;
+    }
+    .steps { padding-block: 56px; }
+    .steps ol {
+      counter-reset: step; list-style: none; padding: 0; margin: 30px auto 0;
+      max-width: 680px; display: grid; gap: 18px;
+    }
+    .steps li {
+      counter-increment: step; position: relative; padding-left: 52px;
+      color: var(--text-muted); font-size: 15px;
+    }
+    .steps li::before {
+      content: counter(step); position: absolute; left: 0; top: -2px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--surface2); border: 1px solid var(--accent);
+      color: var(--accent); font-weight: 700; display: grid; place-items: center;
+    }
+    .steps strong { color: var(--text); display: block; margin-bottom: 2px; }
+    .steps code {
+      background: var(--surface2); padding: 1px 5px; border-radius: 4px;
+      color: var(--accent);
+    }
+    .setup { padding-block: 56px; }
+    .client-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .client-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; display: grid; gap: 10px;
+    }
+    .client-head { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .client-head h3 { margin: 0; font-size: 16px; }
+    .client-head span { color: var(--text-dim); font-size: 12px; }
+    .client-card pre {
+      margin: 0; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; overflow-x: auto;
+    }
+    .client-card code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; line-height: 1.5; color: var(--text-muted);
+    }
+    .copy-btn { justify-self: start; padding: 7px 14px; font-size: 13px; }
+    .safety-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 26px; max-width: 900px; margin: 0 auto;
+    }
+    .safety-grid h3 { margin: 0 0 6px; font-size: 16px; }
+    .safety-grid p { margin: 0; color: var(--text-muted); font-size: 14.5px; }
+    .privacy { padding-block: 56px; max-width: 780px; }
+    .privacy p { color: var(--text-muted); font-size: 15px; }
+    .faq { max-width: 680px; margin: 26px auto 0; }
+    .faq details {
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px 18px; margin-bottom: 12px; background: var(--surface2);
+    }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+    .faq p { color: var(--text-muted); font-size: 14.5px; margin: 10px 0 0; }
+    .endcap { padding-block: 64px; text-align: center; }
+    .endcap h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 30px); }
+    .endcap p {
+      color: var(--text-muted); max-width: 620px; margin: 0 auto 24px;
+      font-size: 15px;
+    }
+  </style>
+
+  <script>
+    document.querySelectorAll('.copy-btn').forEach((button) => {
+      button.addEventListener('click', async () => {
+        const card = document.getElementById(button.dataset.copyTarget);
+        const code = card?.querySelector('code');
+        if (!code) return;
+        try {
+          await navigator.clipboard.writeText(code.textContent || '');
+          button.textContent = 'Copied';
+          setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+        } catch {
+          button.textContent = 'Select and copy';
+        }
+      });
+    });
+  </script>
+</Base>

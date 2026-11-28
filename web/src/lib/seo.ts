@@ -61,12 +61,16 @@ export function softwareApplicationSchema(): JsonLd {
     downloadUrl: absoluteUrl('/#download'),
     installUrl: absoluteUrl('/install'),
     featureList: [
-      'Import recipients from a CSV file',
+      'Import recipients from a CSV file or an Excel .xlsx workbook',
       'Personalize subject lines and message bodies with merge fields',
+      'Save reusable compose templates',
       'Attach files to every message',
       'Send through Gmail OAuth or a Gmail App Password',
       'Preview and test a message before sending',
       'Track per-recipient delivery results and export campaign history',
+      'Drive campaigns from a local MCP client such as Claude Desktop, ' +
+        'Claude Code, Codex or Cursor',
+      'Approve every agent-requested send in the app before it starts',
       'Keep recipient lists and campaign history on your computer',
       'No browser extension and no Google Workspace requirement',
     ],

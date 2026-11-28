@@ -56,6 +56,13 @@ import { site } from '../site';
     <p>Some browsers add their own “uncommon download” note. Choose <strong>Keep</strong> — the file is the <code>GmailSmithSetup</code> installer, checksummed in <code>SHA256SUMS.txt</code> alongside every release.</p>
 
     <p>Still stuck? Email <a href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> — paste the diagnostics from the app’s About dialog if it eventually starts.</p>
+
+    <h2>Using an AI assistant?</h2>
+    <p>GmailSmith includes a local MCP server. After installing, open
+      <strong>Settings → AI agents</strong> and enable agent access. The panel
+      shows the exact snippet for Claude Desktop, Claude Code, Codex or Cursor —
+      no API key is pasted anywhere.</p>
+    <p><a href={site.mcpUrl}>MCP setup, safety and privacy details →</a></p>
   </article>
 
   <style>
